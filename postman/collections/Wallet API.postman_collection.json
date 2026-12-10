@@ -1,0 +1,253 @@
+{
+  "info": {
+    "_postman_id": "b741fc3f-6c02-4746-b253-b5c018bd698d",
+    "name": "Wallet API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Transfer amount",
+      "id": "ee4e029a-3181-41cb-9d73-0964b89784a6",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fromAccountId\":1,\r\n    \"toAccountId\":2,\r\n    \"amountInPaise\":5000\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transfer",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Craete Account",
+      "id": "a146bf29-ac6b-419c-b64f-f660fbd7ffde",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/account",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "account"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deposit balance",
+      "id": "e0e664a1-1061-4105-89a5-eced6128d6f6",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"amountInPaise\":10000\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/deposit/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "deposit",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get balance",
+      "id": "948abd22-d7d1-46f3-97ff-0b32f4188cf4",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8080/account/1/balance",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "account",
+            "1",
+            "balance"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Negative amount deposit failed",
+      "id": "5776280d-a007-4f92-86f0-a7593d82021c",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"amountInPaise\": -10\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/deposit/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "deposit",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transferring negative amount failed",
+      "id": "19de0c9c-3ef5-4309-9ca1-ac83c1c74e54",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fromAccountId\":1,\r\n    \"toAccountId\":2,\r\n    \"amountInPaise\":-2000\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transfer",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Depositing null value failed",
+      "id": "d2fa3304-2ddb-440b-9557-a2a6d9a939dd",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"amountInPaise\":null\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/deposit/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "deposit",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transferring null value failed",
+      "id": "94977031-696b-40a4-b0c5-08cbaf9cca5b",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fromAccountId\":1,\r\n    \"toAccountId\":2,\r\n    \"amountInPaise\":null\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transfer",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transfer"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
