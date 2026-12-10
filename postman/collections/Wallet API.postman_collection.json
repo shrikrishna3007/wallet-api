@@ -248,6 +248,35 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Balance less than transfer amount",
+      "id": "57f0bd02-3e18-4444-90a8-987f5471e268",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fromAccountId\":1,\r\n    \"toAccountId\":2,\r\n    \"amountInPaise\":5000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transfer",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transfer"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
